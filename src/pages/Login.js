@@ -1,13 +1,20 @@
 import React from "react";
 import { Form, Input, Button, Card, Typography } from "antd";
+import AuthServ from "../service/AuthServ";
 
 const { Text } = Typography;
 
 const Login = () => {
-  const onFinish = (values) => {
-    console.log("Form values:", values);
+  const onFinish = async (values) => {
+    console.log(values)
+    try {
+      const response = await AuthServ.login(values);
+      console.log(response)
+     
+    } catch (error) {
+  
+    }
   };
-
   return (
     <div style={{backgroundColor:"blue"}}>
     <div
