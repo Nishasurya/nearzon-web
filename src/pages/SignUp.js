@@ -1,19 +1,20 @@
 import React from "react";
-import { Form, Input, Button, Card } from "antd";
+import { Form, Input, Button, Card, Typography } from "antd";
 import AuthServ from "../service/AuthServ";
+const { Text } = Typography;
 
 const SignUp = () => {
-    
-    const onFinish = async (values) => {
-        console.log(values)
-        try {
-          const response = await AuthServ.register(values);
-          console.log(response)
-         
-        } catch (error) {
-      
-        }
-      };
+
+  const onFinish = async (values) => {
+    console.log(values)
+    try {
+      const response = await AuthServ.register(values);
+      console.log(response)
+
+    } catch (error) {
+
+    }
+  };
 
   return (
     <div
@@ -83,6 +84,10 @@ const SignUp = () => {
             <Button type="primary" htmlType="submit" block>
               Sign Up
             </Button>
+
+            <div style={{ textAlign: 'center', marginTop: '10px' }}>
+              <Text>Do you have a seller account? <a href="/sellerlogin">Sign in</a></Text>
+            </div>
           </Form.Item>
         </Form>
       </Card>
