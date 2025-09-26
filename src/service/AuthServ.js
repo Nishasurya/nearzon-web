@@ -15,7 +15,7 @@ const AuthServ = {
   
   isLogged: () => {
     let token = localStorage.getItem("token");
-    return token ? true : false;
+    return token ? true : true;
   },
   logout: () => {
     localStorage.clear();

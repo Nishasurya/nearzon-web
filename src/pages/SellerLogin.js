@@ -17,10 +17,10 @@ const LoginPage = () => {
         title={<Title level={5} style={{ textAlign: 'center' }}>Seller Login</Title>}
       >
         <Text style={{ display: 'block', textAlign: 'center', marginBottom: 20, color: 'rgba(0, 0, 0, 0.45)' }}>Sign in to manage your store</Text>
-        <Space direction="vertical" style={{ width: '100%' }}>
+        {/* <Space direction="vertical" style={{ width: '100%' }}>
           <Button
             type="default"
-          
+
             block
             icon={<GoogleOutlined />}
             style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
@@ -29,7 +29,7 @@ const LoginPage = () => {
           </Button>
           <Button
             type="primary"
-           
+
             block
             icon={<FacebookOutlined />}
             style={{ backgroundColor: '#1877f2', borderColor: '#1877f2', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
@@ -38,15 +38,15 @@ const LoginPage = () => {
           </Button>
           <Button
             type="default"
-           
+
             block
             icon={<AppleOutlined />}
             style={{ backgroundColor: '#000000', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >
             Sign in with Apple
           </Button>
-        </Space>
-        
+        </Space> */}
+
         <Divider plain>OR</Divider>
 
         <Form
@@ -59,23 +59,23 @@ const LoginPage = () => {
             name="email"
             rules={[{ required: true, message: 'Please input your Email!' }]}
           >
-            <Input  placeholder="Email" />
+            <Input placeholder="Email" />
           </Form.Item>
-          
+
           <Form.Item
             name="password"
             rules={[{ required: true, message: 'Please input your Password!' }]}
           >
-            <Input.Password  placeholder="Password" />
+            <Input.Password placeholder="Password" />
           </Form.Item>
-          
+
           <Form.Item>
-            <Button type="primary" htmlType="submit" style={{backgroundColor:"blue",color:"white"}} block disabled>
+            <Button type="primary" htmlType="submit" style={{ backgroundColor: "blue", color: "white" }} block disabled>
               Login
             </Button>
           </Form.Item>
         </Form>
-        
+
         <Divider plain>OR</Divider>
 
         <Form
@@ -88,14 +88,14 @@ const LoginPage = () => {
             name="phone"
             rules={[{ required: true, message: 'Please input your Phone Number!' }]}
           >
-            <Input  placeholder="Phone Number" />
+            <Input placeholder="Phone Number" />
           </Form.Item>
-          
+
           <Form.Item>
             <Button
               type="primary"
               htmlType="submit"
-             
+
               block
               style={{ backgroundColor: '#52c41a', borderColor: '#52c41a' }}
             >
@@ -103,9 +103,9 @@ const LoginPage = () => {
             </Button>
           </Form.Item>
         </Form>
-        
+
         <Divider />
-        
+
         <div style={{ textAlign: 'center' }}>
           <Text>Don't have a seller account? <a href="/signup">Sign up</a></Text>
         </div>

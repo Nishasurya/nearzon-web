@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { Row, Col, Image, Input, Button, Popover, Menu, Card, Slider, Typography, Space,  } from "antd";
-
+import { Row, Col, Image, Input, Button, Popover, Menu, Card, Slider, Typography, Space, } from "antd";
+import { Link } from "react-router-dom";
 import { EnvironmentOutlined } from "@ant-design/icons";
 
 import { useNavigate } from "react-router-dom";
@@ -15,93 +15,93 @@ const Home = () => {
   const [radius, setRadius] = useState(7);
   const navigate = useNavigate()
 
-  const handleSellerLogin =()=>{
+  const handleSellerLogin = () => {
     navigate("/sellerlogin")
   }
 
-  const handleLogin = ()=>{
+  const handleLogin = () => {
     navigate("/login")
   }
   const content = (
     <div
-    style={{
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-    
-     
-    }}
-  >
-    <div
       style={{
-        width: 320,
-        padding: "20px",
-        textAlign: "center",
-        borderRadius: "12px",
-       
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+
+
       }}
     >
-      <Title level={4} style={{ color: "#002b80", marginBottom: 20 }}>
-        Change location
-      </Title>
-
-      <Input placeholder="Enter address or ZIP" />
-
       <div
         style={{
-          margin: "16px 0",
-          fontWeight: "bold",
-          color: "#666",
+          width: 320,
+          padding: "20px",
+          textAlign: "center",
+          borderRadius: "12px",
+
         }}
       >
-        OR
+        <Title level={4} style={{ color: "#002b80", marginBottom: 20 }}>
+          Change location
+        </Title>
+
+        <Input placeholder="Enter address or ZIP" />
+
+        <div
+          style={{
+            margin: "16px 0",
+            fontWeight: "bold",
+            color: "#666",
+          }}
+        >
+          OR
+        </div>
+
+        <Button
+          type="primary"
+          icon={<EnvironmentOutlined />}
+
+          style={{
+            backgroundColor: "#ff6600",
+            borderColor: "#ff6600",
+            fontWeight: "bold",
+            width: "100%",
+            marginBottom: 20,
+          }}
+        >
+          Detect my location
+        </Button>
+
+        <div style={{ marginBottom: 10, textAlign: "left" }}>
+          <Text strong>Radius: {radius} kms</Text>
+        </div>
+
+        <Slider
+          min={1}
+          max={50}
+          value={radius}
+          onChange={(value) => setRadius(value)}
+          tooltip={{ open: false }}
+        />
+
+        <Text type="secondary" style={{ display: "block", marginBottom: 20 }}>
+          The shops & products within the defined radius will be displayed.
+        </Text>
+
+        <Button
+          type="primary"
+
+          style={{
+            backgroundColor: "#ff6600",
+            borderColor: "#ff6600",
+            fontWeight: "bold",
+            width: "100%",
+          }}
+        >
+          Apply
+        </Button>
       </div>
-
-      <Button
-        type="primary"
-        icon={<EnvironmentOutlined />}
-    
-        style={{
-          backgroundColor: "#ff6600",
-          borderColor: "#ff6600",
-          fontWeight: "bold",
-          width: "100%",
-          marginBottom: 20,
-        }}
-      >
-        Detect my location
-      </Button>
-
-      <div style={{ marginBottom: 10, textAlign: "left" }}>
-        <Text strong>Radius: {radius} kms</Text>
-      </div>
-
-      <Slider
-        min={1}
-        max={50}
-        value={radius}
-        onChange={(value) => setRadius(value)}
-        tooltip={{ open: false }}
-      />
-
-      <Text type="secondary" style={{ display: "block", marginBottom: 20 }}>
-        The shops & products within the defined radius will be displayed.
-      </Text>
-
-      <Button
-        type="primary"
-      
-        style={{
-          backgroundColor: "#ff6600",
-          borderColor: "#ff6600",
-          fontWeight: "bold",
-          width: "100%",
-        }}
-      >
-        Apply
-      </Button>
     </div>
-  </div>
   );
 
   const shops = [
@@ -164,7 +164,7 @@ const Home = () => {
                   fontWeight: 500,
                 }}
               >
-                Deliver to:<span style={{fontSize:"14px",fontWeight:"normal"}}>choose Location</span>
+                Deliver to:<span style={{ fontSize: "14px", fontWeight: "normal" }}>choose Location</span>
               </p>
             </Popover>
 
@@ -186,31 +186,34 @@ const Home = () => {
 
         {/* Cart Button */}
         <Col xs={24} sm={4} md={5} style={{ textAlign: "center" }}>
-          <Row gutter={[10,10]}>
+          <Row gutter={[10, 10]}>
             <Col>
-            <Button
+              {/* <Button
             icon={<ShoppingCartOutlined />}
             type="default"
             style={{ marginTop: "10px", width: "100px" }}
             onClick={handleSellerLogin}
           >
             Sign In
-          </Button>
+          </Button> */}
+              <Link to="/user/dashboard" style={{ color: "#1890ff", fontWeight: "500" }}>
+                Sign In
+              </Link>
             </Col>
 
             <Col>
-            <Button
-            icon={<ShoppingCartOutlined />}
-            type="default"
-            style={{ marginTop: "10px", width: "100px" }}
-          >
-            Cart
-          </Button>
+              <Button
+                icon={<ShoppingCartOutlined />}
+                type="default"
+                style={{ marginTop: "10px", width: "100px" }}
+              >
+                Cart
+              </Button>
             </Col>
           </Row>
         </Col>
 
-        
+
       </Row>
 
       {/* Navigation Bar */}
@@ -277,11 +280,11 @@ const Home = () => {
         </Col>
       </Row>
 
-   
-      <Row style={{gap:"20px"}} >
-       
+
+      <Row style={{ gap: "20px" }} >
+
         <Col xs={24} sm={24} md={5}>
-          <Card style={{ marginTop: "30px",marginLeft:"10px" }} >
+          <Card style={{ marginTop: "30px", marginLeft: "10px" }} >
             <h3>Filters</h3>
             <Input placeholder="Search by name" />
             <Input
@@ -291,9 +294,9 @@ const Home = () => {
           </Card>
         </Col>
 
-       
+
         <Col xs={24} sm={24} md={18}>
-         
+
           <div
             style={{
               backgroundColor: "blue",
@@ -309,7 +312,7 @@ const Home = () => {
             <h3 style={{ color: "white", margin: 0 }}>Shops</h3>
           </div>
 
-          <Row  style={{ marginTop: "20px",gap:"20px" }}>
+          <Row style={{ marginTop: "20px", gap: "20px" }}>
             {shops.map((shop, index) => (
               <Col xs={24} sm={12} md={6} key={index}>
                 <Card
