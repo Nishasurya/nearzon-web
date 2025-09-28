@@ -188,17 +188,17 @@ const Home = () => {
         <Col xs={24} sm={4} md={5} style={{ textAlign: "center" }}>
           <Row gutter={[10, 10]}>
             <Col>
-              {/* <Button
+              <Button
             icon={<ShoppingCartOutlined />}
             type="default"
             style={{ marginTop: "10px", width: "100px" }}
             onClick={handleSellerLogin}
           >
             Sign In
-          </Button> */}
-              <Link to="/user/dashboard" style={{ color: "#1890ff", fontWeight: "500" }}>
+          </Button>
+              {/* <Link to="/user/dashboard" style={{ color: "#1890ff", fontWeight: "500" }}>
                 Sign In
-              </Link>
+              </Link> */}
             </Col>
 
             <Col>

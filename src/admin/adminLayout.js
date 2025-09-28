@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Outlet } from "react-router-dom";
 import SideNav from "./pages/sideNav";
 import TopNavSuperAdmin from "./pages/topNav";
-import "../Css/adminLayout.css";
+import "../css/adminLayout.css";
 
 
 const AdminLayout = () => {

@@ -16,6 +16,7 @@ import Products from "./admin/pages/products";
 import UserLayout from "./user/userLayout";
 import UserDasboard from "./user/dasboard";
 import UserProducts from "./user/products";
+import ShopSetUp from "./user/shopSetUp";
 
 
 const App = () => {
@@ -37,6 +38,7 @@ const App = () => {
       <Route path="/user" element={<UserLayout />}>
         <Route path="dashboard" element={<UserDasboard />} />
         <Route path="products" element={<UserProducts />} />
+        <Route path="shop-setup" element={<ShopSetUp />} />
       </Route>
     </Routes>
   );

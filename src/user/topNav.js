@@ -9,7 +9,7 @@ const TopNavSuperAdmin = ({ onToggle }) => {
       <button 
       onClick={onToggle}
       >☰</button>
-      <span>User Panel</span>
+      <span>Seller Panel</span>
     </div>
   );
 };

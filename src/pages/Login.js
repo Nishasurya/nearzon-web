@@ -1,16 +1,22 @@
 import React from "react";
-import { Form, Input, Button, Card, Typography } from "antd";
+import { Form, Input, Button, Card, Typography,notification } from "antd";
 import AuthServ from "../service/AuthServ";
 import { Link } from "react-router-dom";
-
+import { useNavigate } from 'react-router-dom';
 const { Text } = Typography;
 
 const Login = () => {
+  const navigate = useNavigate()
+   const [notify, contextHolder] = notification.useNotification();
   const onFinish = async (values) => {
     console.log(values)
     try {
       const response = await AuthServ.login(values);
       console.log(response)
+        notify.success({
+        message: "Login Success"
+      })
+      navigate('/admin/dashboard')
 
     } catch (error) {
 
@@ -18,6 +24,7 @@ const Login = () => {
   };
   return (
     <div style={{ backgroundColor: "blue" }}>
+        {contextHolder}
       <div
         style={{
           display: "flex",
@@ -61,13 +68,13 @@ const Login = () => {
 
             {/* Submit Button */}
             <Form.Item>
-              {/* <Button type="primary" htmlType="submit" block>
+              <Button type="primary" htmlType="submit" block>
               Login
-            </Button> */}
+            </Button>
 
-              <Link to="/admin/dashboard" style={{ color: "#1890ff", fontWeight: "500" }}>
-                Sign In
-              </Link>
+              {/* <Link to="/admin/dashboard" style={{ color: "#1890ff", fontWeight: "500" }}>
+                Login
+              </Link> */}
             </Form.Item>
 
             {/* Sign Up Link */}

@@ -1,5 +1,5 @@
 import React from "react";
-import "../../Css/topNav.css";
+import "../../css/topNav.css";
 
 const TopNavSuperAdmin = ({ onToggle }) => {
   return (

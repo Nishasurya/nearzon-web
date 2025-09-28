@@ -2,12 +2,22 @@ import React from 'react';
 import { Card, Form, Input, Button, Divider, Space, Typography } from 'antd';
 import { GoogleOutlined, FacebookOutlined, AppleOutlined } from '@ant-design/icons';
 
-
+import { useNavigate } from 'react-router-dom';
+import AuthServ from '../service/AuthServ';
 const { Title, Text } = Typography;
 
 const LoginPage = () => {
-  const onFinish = (values) => {
-    console.log('Received values of form: ', values);
+   const navigate = useNavigate()
+   const onFinish = async (values) => {
+    console.log(values)
+    try {
+      const response = await AuthServ.login(values);
+      console.log(response)
+      navigate('/user/dashboard')
+
+    } catch (error) {
+
+    }
   };
 
   return (
@@ -70,7 +80,7 @@ const LoginPage = () => {
           </Form.Item>
 
           <Form.Item>
-            <Button type="primary" htmlType="submit" style={{ backgroundColor: "blue", color: "white" }} block disabled>
+            <Button type="primary" htmlType="submit" style={{ backgroundColor: "blue", color: "white"}} >
               Login
             </Button>
           </Form.Item>
@@ -81,7 +91,7 @@ const LoginPage = () => {
         <Form
           name="phone-login"
           initialValues={{ remember: true }}
-          onFinish={onFinish}
+          // onFinish={onFinish}
           autoComplete="off"
         >
           <Form.Item
