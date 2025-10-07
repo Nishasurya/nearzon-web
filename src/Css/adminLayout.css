@@ -1,43 +1,44 @@
+@import "../App.css";
+
 /* Layout */
 .layout {
     display: flex;
     flex-direction: column;
     height: 100vh;
     font-family: Arial, sans-serif;
-    background-color: #001529;
     overflow-x: hidden;
+    /* width: 100%; */
 }
 
 .no-scroll {
     overflow: hidden;
 }
 
-
-
 /* Main content wrapper */
 .main-content {
     display: flex;
     flex: 1;
     position: relative;
-    background-color: rgb(255, 255, 255);
-    border-top-left-radius: 20px;
-    border-top-right-radius: 20px;
+    background-color: var(--color-bg-main);
 }
 
 /* SideNav */
 .sidenav {
-    width: 0;
-    background-color: #001529;
-    color: white;
+    margin-top: 10px;
+    /* background-color: var(--color-primary-light); */
+    color: var(--color-primary-dark);
+    font-weight: 700;
     transition: width 0.3s;
     overflow-x: hidden;
     height: 100%;
     position: relative;
     z-index: 999;
+    width: 0;
+
 }
 
 .sidenav.open {
-    width: 220px;
+    width: 235px;
 }
 
 .sidenav nav {
@@ -45,23 +46,75 @@
     flex-direction: column;
 }
 
-.nav-item {
-    padding: 15px 20px;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-.nav-item:hover {
-    background-color: #1890ff;
-}
-
-.nav-item.active {
-    background-color: #40a9ff;
-}
-
 /* Page content */
 .page-content {
     flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+
+/* Page content */
+.page-content-title {
+    margin-top: 30;
+    flex: 1;
     padding: 20px;
-    border-top-left-radius: 100px;
+    background: #a02222;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    max-width: 100%;
+}
+
+
+
+/* 🔹 General nav-item style */
+.nav-item {
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    /* border-radius: 6px; */
+}
+
+/* 🔹 Hover effect */
+.nav-item:hover {
+    background-color: var(--color-primary-dark);
+    color: var(--color-primary-light);
+}
+
+/* 🔹 Active menu item */
+.nav-item.active {
+    background-color: var(--color-primary-dark);
+    color: var(--color-primary-light);
+    font-weight: 600;
+}
+
+/* 🔹 Parent menu title (Products, etc.) */
+.parent-item {
+    font-weight: 600;
+    color: #222;
+}
+
+/* 🔹 Submenu container */
+.submenu {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: var(--color-primary-light);
+    margin-left: 10px;
+    transition: all 0.3s ease;
+}
+
+/* 🔹 Submenu items */
+.submenu-item {
+    padding: 10px 20px;
+    font-size: 14px;
+    color: #333;
+}
+
+/* 🔹 Active submenu item */
+.submenu-item.active {
+    background-color: var(--color-primary-dark);
+    color: var(--color-primary-light);
 }

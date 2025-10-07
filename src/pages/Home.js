@@ -16,7 +16,7 @@ const Home = () => {
   const navigate = useNavigate()
 
   const handleSellerLogin = () => {
-    navigate("/sellerlogin")
+    navigate("/seller-login")
   }
 
   const handleLogin = () => {

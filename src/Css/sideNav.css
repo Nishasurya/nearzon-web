@@ -1,10 +1,7 @@
 /* SideNav.css */
 
 /* Sidebar background */
-.sidenav {
-  background-color: #1e3a8a; /* blue background for sidebar */
 
-}
 
 /* Active parent item */
 .custom-sidenav .ant-menu-item-selected {
@@ -25,7 +22,36 @@
 }
 
 /* Hover effect for all menu items */
-.custom-sidenav .ant-menu-item:hover,
+/* .custom-sidenav .ant-menu-item:hover,
 .custom-sidenav .ant-menu-submenu-title:hover {
-  background-color: #ffc0cb; /* lighter pink on hover */
+  background-color: #ffc0cb; 
+} */
+
+
+/* 
+.menu-card {
+  margin-bottom: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: aqua;
 }
+
+.nav-item.parent-item {
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+
+.submenu {
+  display: flex;
+  flex-direction: column;
+}
+
+.submenu-item {
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+ */

@@ -1,14 +1,13 @@
 import React from 'react';
 import { Card, Form, Input, Button, Divider, Space, Typography } from 'antd';
 import { GoogleOutlined, FacebookOutlined, AppleOutlined } from '@ant-design/icons';
-
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import AuthServ from '../service/AuthServ';
 const { Title, Text } = Typography;
 
 const LoginPage = () => {
-   const navigate = useNavigate()
-   const onFinish = async (values) => {
+  const navigate = useNavigate()
+  const onFinish = async (values) => {
     console.log(values)
     try {
       const response = await AuthServ.login(values);
@@ -80,9 +79,13 @@ const LoginPage = () => {
           </Form.Item>
 
           <Form.Item>
-            <Button type="primary" htmlType="submit" style={{ backgroundColor: "blue", color: "white"}} >
+            {/* <Button type="primary" htmlType="submit" style={{ backgroundColor: "blue", color: "white"}} >
               Login
-            </Button>
+            </Button> */}
+
+            <Link to="/user/dashboard" style={{ color: "#1890ff", fontWeight: "500" }}>
+              Login
+            </Link>
           </Form.Item>
         </Form>
 

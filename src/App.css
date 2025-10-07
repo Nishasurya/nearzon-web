@@ -1,38 +1,71 @@
-.App {
-  text-align: center;
+:root {
+  --color-primary: #e63946;
+  --color-primary-dark: #b71c2d;
+  --color-primary-light: #fac7c8;
+
+  --color-bg-main: #fff5f5;
+  --color-bg-card: #ffffff;
+  --color-bg-dark: #1a1a1a;
+
+  --color-text-title: #1a1a1a;
+  --color-text-subtitle: #333333;
+  --color-text-body: #555555;
+  --color-text-light: #777777;
+
+  --color-link: #e63946;
+  --color-link-hover: #b71c2d;
+  --color-btn: #000000;
+  --color-btn-hover: #333333;
+
+  --color-success: #4caf50;
+  --color-warning: #ff9800;
+  --color-error: #e63946;
+  --color-info: #2196f3;
+
+
+  --color-success-light: #c8e6c9;
+  --color-warning-light: #ffe0b2;
+  --color-error-light: #ffcdd2;
+  --color-info-light: #bbdefb;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+
+
+/* Header Card */
+.main-content-header-card {
+  color: #fff;
+  margin: 0;
+  padding: 15px 0px 5px 15px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.main-content-header-card:hover {
+  transform: translateY(-2px);
 }
 
-.App-link {
-  color: #61dafb;
+/* Main Header Text */
+.main-content-header {
+  color: #2c3e50;
+  font-size: 24px;
+  font-weight: 600;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  letter-spacing: 0.5px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.main-content-card {
+  background: #ffffff;
+  padding: 20px;
+  box-shadow: 0 6px 21px rgba(0, 0, 0, 0.5);
+  margin-top: 10px;
+
+  height: 75vh;
+  overflow: auto;
+  /* adds scrollbar when content exceeds */
 }

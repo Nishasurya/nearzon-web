@@ -1,23 +1,93 @@
+@import "../App.css";
+
 /* TopNav */
 .topnav {
-    display: flex;
-    align-items: center;
-    height: 60px;
-    background-color: #001529;
-    color: white;
-    padding: 0 20px;
-    font-size: 18px;
-    font-weight: 500;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+  display: flex;
+  justify-content: space-between; /* 👈 pushes left and right sections apart */
+  align-items: center;
+  height: 60px;
+  background-color: var(--color-link-hover);
+  color: var(--color-bg-card);
+  padding: 0 20px;
+  font-size: 18px;
+  font-weight: 500;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 25px var(--color-btn);
 }
 
-.topnav button {
-    font-size: 24px;
-    margin-right: 20px;
-    background: none;
-    border: none;
-    color: white;
-    cursor: pointer;
+.menu-btn {
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: var(--color-bg-card);
+  cursor: pointer;
+  margin-right: 12px;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.topnav-right {
+  display: flex;
+  align-items: center;
+}
+
+/* Profile Menu */
+.profile-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.profile-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-right: 8px;
+  border: 1px solid var(--color-bg-card);
+}
+
+.profile-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Dropdown (hidden by default) */
+.profile-menu .dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 45px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.profile-menu:hover .dropdown {
+  display: block;
+}
+
+
+
+.profile-menu .dropdown ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-primary-light);
+}
+
+.profile-menu .dropdown ul li {
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+.profile-menu .dropdown ul li:hover {
+  background: #f5f5f5;
 }
